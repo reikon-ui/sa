@@ -1,0 +1,55 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-mono, monospace); }
+  .page { background: #fff; padding: 2rem; max-width: 760px; }
+  h1 { font-family: var(--font-sans); font-size: 20px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 0.25rem; }
+  .subtitle { font-family: var(--font-sans); font-size: 13px; color: var(--color-text-secondary); margin-bottom: 2rem; }
+  .section { margin-bottom: 1.5rem; }
+  .section-label { font-family: var(--font-sans); font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-tertiary); margin-bottom: 0.5rem; padding-bottom: 0.25rem; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .cmd-row { display: flex; gap: 1rem; align-items: baseline; padding: 6px 0; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .cmd-row:last-child { border-bottom: none; }
+  .cmd { font-size: 13px; color: #1a1a1a; white-space: nowrap; min-width: 280px; }
+  .desc { font-family: var(--font-sans); font-size: 12px; color: var(--color-text-secondary); }
+  .prompt { color: #888; user-select: none; }
+  .kw { color: #0066cc; }
+  .arg { color: #c7542b; }
+  .flag { color: #6e3fc2; }
+</style>
+
+<div class="page">
+  <h1>Linux User &amp; Permission Management</h1>
+  <p class="subtitle">Command reference — department setup walkthrough</p>
+
+  <div class="section">
+    <div class="section-label">Directory Setup</div>
+    <div class="cmd-row"><span class="cmd"><span class="prompt">$ </span><span class="kw">mkdir</span> <span class="arg">department</span></span><span class="desc">Create department directory</span></div>
+    <div class="cmd-row"><span class="cmd"><span class="prompt">$ </span><span class="kw">mkdir</span> <span class="flag">-p</span> <span class="arg">/home/department/it</span></span><span class="desc">Create nested it/ subdirectory</span></div>
+    <div class="cmd-row"><span class="cmd"><span class="prompt">$ </span><span class="kw">cd</span> <span class="arg">department</span></span><span class="desc">Change into department directory</span></div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">User &amp; Group</div>
+    <div class="cmd-row"><span class="cmd"><span class="prompt">$ </span><span class="kw">sudo adduser</span> <span class="arg">Abu</span></span><span class="desc">Create new user Abu (interactive)</span></div>
+    <div class="cmd-row"><span class="cmd"><span class="prompt">$ </span><span class="kw">sudo groupadd</span> <span class="arg">it</span></span><span class="desc">Create group named it</span></div>
+    <div class="cmd-row"><span class="cmd"><span class="prompt">$ </span><span class="kw">sudo usermod</span> <span class="flag">-aG</span> <span class="arg">it Abu</span></span><span class="desc">Append Abu to group it</span></div>
+    <div class="cmd-row"><span class="cmd"><span class="prompt">$ </span><span class="kw">passwd</span> <span class="arg">Abu</span></span><span class="desc">Set password for user Abu</span></div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Verify</div>
+    <div class="cmd-row"><span class="cmd"><span class="prompt">$ </span><span class="kw">tail</span> <span class="flag">-5</span> <span class="arg">/etc/group</span></span><span class="desc">Display last 5 group entries</span></div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Ownership &amp; Permissions</div>
+    <div class="cmd-row"><span class="cmd"><span class="prompt">$ </span><span class="kw">sudo chown</span> <span class="arg">abu:it /home/student/department/it</span></span><span class="desc">Set owner abu, group it</span></div>
+    <div class="cmd-row"><span class="cmd"><span class="prompt">$ </span><span class="kw">chmod</span> <span class="arg">770</span> <span class="arg">/home/student/department/it</span></span><span class="desc">rwx for owner+group, none for others</span></div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">File Operations</div>
+    <div class="cmd-row"><span class="cmd"><span class="prompt">$ </span><span class="kw">nano</span> <span class="arg">file.txt</span></span><span class="desc">Open/create file.txt in nano editor</span></div>
+    <div class="cmd-row"><span class="cmd"><span class="prompt">$ </span><span class="kw">cat</span> <span class="arg">file.txt</span></span><span class="desc">Display contents of file.txt</span></div>
+  </div>
+</div>
