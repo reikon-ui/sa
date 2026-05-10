@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Display</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #ffffff;
+      font-family: Georgia, 'Times New Roman', serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .card {
+      width: 100%;
+      max-width: 560px;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 2rem 2.5rem;
+    }
+    h1 {
+      font-size: 18px;
+      font-weight: normal;
+      color: #111;
+      margin-bottom: 1.75rem;
+      letter-spacing: 0.01em;
+    }
+    .row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 1rem 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .row:last-child { border-bottom: none; }
+    .cmd {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 13px;
+      color: #555;
+    }
+    .cmd span { color: #007acc; }
+    .output {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 15px;
+      font-weight: bold;
+      color: #111;
+    }
+    .label {
+      font-size: 12px;
+      color: #999;
+      margin-top: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>System Environment</h1>
+
+    <div class="row">
+      <div class="cmd">$ echo <span>$XDG_SESSION_TYPE</span></div>
+      <div class="output">wayland</div>
+      <div class="label">Display server</div>
+    </div>
+
+    <div class="row">
+      <div class="cmd">$ echo <span>$XDG_CURRENT_DESKTOP</span></div>
+      <div class="output">ubuntu:GNOME</div>
+      <div class="label">Desktop environment</div>
+    </div>
+
+    <div class="row">
+      <div class="cmd">$ echo <span>$SHELL</span></div>
+      <div class="output">/bin/bash</div>
+      <div class="label">Shell</div>
+    </div>
+  </div>
+</body>
+</html>
