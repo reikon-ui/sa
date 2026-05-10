@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VBox - Server Administration Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --text: #111111;
+    --muted: #666666;
+    --accent: #0066ff;
+    --accent2: #ff3300;
+    --accent3: #00aa44;
+    --border: #e0e0e0;
+    --code-bg: #f4f4f4;
+    --tag-p1: #dbeafe;
+    --tag-p2: #dcfce7;
+    --tag-p3: #fef3c7;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  /* HEADER */
+  .header {
+    border-bottom: 3px solid var(--text);
+    padding: 18px 32px 14px;
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+  }
+  .header-title {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -1px;
+  }
+  .header-title span { color: var(--accent); }
+  .header-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 3px;
+  }
+  .header-right {
+    margin-left: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    text-align: right;
+    line-height: 1.8;
+  }
+
+  /* LAYOUT */
+  .container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0;
+    border-bottom: 2px solid var(--text);
+  }
+
+  .col {
+    border-right: 2px solid var(--text);
+    padding: 0;
+  }
+  .col:last-child { border-right: none; }
+
+  /* PART HEADER */
+  .part-header {
+    padding: 10px 14px 8px;
+    border-bottom: 2px solid var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .part-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .p1 .part-badge { background: var(--tag-p1); color: #1d4ed8; }
+  .p2 .part-badge { background: var(--tag-p2); color: #166534; }
+  .p3 .part-badge { background: var(--tag-p3); color: #92400e; }
+
+  .part-title {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+  }
+  .part-marks {
+    margin-left: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+  }
+
+  /* SECTIONS */
+  .section {
+    border-bottom: 1px solid var(--border);
+    padding: 10px 14px;
+  }
+  .section:last-child { border-bottom: none; }
+
+  .section-title {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 7px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .q-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    background: var(--text);
+    color: white;
+    padding: 1px 5px;
+    border-radius: 2px;
+  }
+
+  /* STEPS */
+  .steps { list-style: none; }
+  .steps li {
+    padding: 2px 0 2px 14px;
+    position: relative;
+    font-size: 12px;
+    color: #222;
+    line-height: 1.5;
+  }
+  .steps li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 10px;
+    top: 3px;
+  }
+
+  /* CODE */
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    padding: 1px 4px;
+    border-radius: 2px;
+    color: var(--accent2);
+  }
+  .codeblock {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    padding: 7px 9px;
+    border-radius: 0 3px 3px 0;
+    margin: 6px 0;
+    white-space: pre;
+    line-height: 1.7;
+    color: #222;
+    overflow-x: hidden;
+  }
+  .codeblock.green { border-left-color: var(--accent3); }
+  .codeblock.orange { border-left-color: #f59e0b; }
+
+  /* NOTE */
+  .note {
+    background: #fff8f0;
+    border: 1px solid #fcd34d;
+    border-radius: 3px;
+    padding: 5px 8px;
+    font-size: 11px;
+    color: #78350f;
+    margin: 5px 0;
+  }
+  .note strong { color: #92400e; }
+
+  /* SCREENSHOT TABLE */
+  .ss-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+    margin-top: 4px;
+  }
+  .ss-table th {
+    background: var(--text);
+    color: white;
+    padding: 4px 7px;
+    text-align: left;
+    font-weight: 700;
+    font-size: 10px;
+    letter-spacing: 0.3px;
+  }
+  .ss-table td {
+    padding: 4px 7px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  .ss-table tr:last-child td { border-bottom: none; }
+  .ss-table tr:nth-child(even) td { background: #fafafa; }
+  .tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    padding: 1px 5px;
+    border-radius: 2px;
+    font-weight: 700;
+  }
+  .tag.p1 { background: var(--tag-p1); color: #1d4ed8; }
+  .tag.p2 { background: var(--tag-p2); color: #166534; }
+  .tag.p3 { background: var(--tag-p3); color: #92400e; }
+
+  /* FOOTER */
+  .footer {
+    border-top: 2px solid var(--text);
+    padding: 8px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-left {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+  }
+  .footer-right {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--accent2);
+  }
+
+  /* SCREENSHOT SECTION BELOW */
+  .ss-section {
+    border-top: 3px solid var(--text);
+    padding: 12px 32px;
+  }
+  .ss-section-title {
+    font-size: 14px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
+  }
+  .ss-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 2px solid var(--text);
+  }
+  .ss-grid .ss-table { margin: 0; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-title">V<span>Box</span></div>
+  <div class="header-sub">DFK40063 SERVER ADMINISTRATION</div>
+  <div class="header-sub">SESI I 2025/2026</div>
+  <div class="header-right">
+    TechVerse Solutions<br>
+    Ubuntu + Windows Server 2019
+  </div>
+</div>
+
+<!-- 3 COLUMN LAYOUT -->
+<div class="container">
+
+  <!-- PART 1 -->
+  <div class="col p1">
+    <div class="part-header p1">
+      <span class="part-badge">Part 1</span>
+      <span class="part-title">Server Setup &amp; Network</span>
+      <span class="part-marks">15 marks</span>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><span class="q-num">Q1</span> Create 2 VMs</div>
+      <p style="font-size:11px;font-weight:800;margin-bottom:4px;">Ubuntu Server VM</p>
+      <ul class="steps">
+        <li>VirtualBox → <strong>New</strong></li>
+        <li>Name: <code>Ubuntu-Server</code>, Type: Linux, Ver: Ubuntu 64-bit</li>
+        <li>RAM: <code>2048 MB</code>, CPU: <code>2</code>, Storage: <code>20 GB</code></li>
+        <li>Attach Ubuntu ISO → Start → Install</li>
+        <li>User: <code>admin</code> / Pass: <code>admin123</code></li>
+      </ul>
+      <p style="font-size:11px;font-weight:800;margin:8px 0 4px;">Windows Server 2019 VM</p>
+      <ul class="steps">
+        <li>Name: <code>Windows-Server</code>, Type: MS Windows, Ver: 2019 64-bit</li>
+        <li>RAM: <code>4096 MB</code>, CPU: <code>2</code>, Storage: <code>50 GB</code></li>
+        <li>Attach WS2019 ISO → Start → Install</li>
+        <li>Choose <strong>Desktop Experience</strong></li>
+        <li>Password: <code>Admin123!</code></li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><span class="q-num">Q2</span> Network Configuration</div>
+      <ul class="steps">
+        <li>Both VMs → Settings → Network</li>
+        <li>Adapter 1 → <strong>Host-only Adapter</strong></li>
+        <li>Name: <code>VirtualBox Host-Only Ethernet Adapter</code></li>
+      </ul>
+      <div class="codeblock"># Ubuntu - check IP
+ip a
+
+# Windows - check IP
+ipconfig
+
+# Ubuntu → ping Windows
+ping 192.168.56.xxx
+
+# Windows → ping Ubuntu
+ping 192.168.56.xxx</div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><span class="q-num">Q3</span> Remote Access</div>
+      <p style="font-size:11px;font-weight:800;margin-bottom:4px;">SSH → Ubuntu Server</p>
+      <div class="codeblock green"># On Ubuntu Server VM first
+sudo apt install openssh-server -y
+sudo systemctl enable ssh
+sudo systemctl start ssh
+ip a
+
+# From host terminal
+ssh admin@192.168.56.xxx</div>
+      <p style="font-size:11px;font-weight:800;margin:8px 0 4px;">RDP → Windows (Remmina)</p>
+      <ul class="steps">
+        <li>Open <strong>Remmina</strong> → Click <strong>+</strong></li>
+        <li>Protocol: <code>RDP</code></li>
+        <li>Server: <code>192.168.56.xxx</code></li>
+        <li>Username: <code>administrator</code></li>
+        <li>Password: <code>Admin123!</code></li>
+        <li>Click <strong>Save and Connect</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PART 2 -->
+  <div class="col p2">
+    <div class="part-header p2">
+      <span class="part-badge">Part 2</span>
+      <span class="part-title">Linux Administration</span>
+      <span class="part-marks">20 marks</span>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><span class="q-num">Q1</span> Folders, Users &amp; Groups</div>
+      <div class="codeblock green"># Create folders
+sudo mkdir -p /home/department/hr
+sudo mkdir -p /home/department/it
+
+# Create users
+sudo useradd -m ali
+sudo useradd -m siti
+sudo useradd -m amir
+
+# Set passwords
+sudo passwd ali
+sudo passwd siti
+sudo passwd amir
+
+# Create groups
+sudo groupadd hr
+sudo groupadd it
+
+# Assign users → groups
+sudo usermod -aG hr ali
+sudo usermod -aG it siti
+sudo usermod -aG it amir</div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><span class="q-num">Q2</span> Ownership &amp; Permissions</div>
+      <div class="codeblock green"># Assign ownership
+sudo chown ali:hr /home/department/hr
+sudo chown siti:it /home/department/it
+
+# chmod 770 = owner+group full
+#             others denied
+sudo chmod 770 /home/department/hr
+sudo chmod 770 /home/department/it
+
+# Verify
+ls -ld /home/department/hr
+ls -ld /home/department/it</div>
+      <div class="note"><strong>770 means:</strong> Owner=rwx, Group=rwx, Others=---</div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><span class="q-num">Q3</span> Project Directory &amp; File</div>
+      <div class="codeblock green"># Create directory
+sudo mkdir -p /home/student/project
+
+# Create and edit file
+sudo nano /home/student/project/yourname.txt</div>
+      <p style="font-size:11px;margin:4px 0 2px;">Type inside nano:</p>
+      <div class="codeblock orange">Your Full Name
+Your Matric No.</div>
+      <p style="font-size:11px;margin:4px 0 2px;">Save: <code>Ctrl+X</code> → <code>Y</code> → <code>Enter</code></p>
+      <div class="codeblock green"># Verify
+cat /home/student/project/yourname.txt</div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><span class="q-num">Q4</span> Shell &amp; Desktop Info</div>
+      <div class="codeblock green"># Current shell
+echo $SHELL
+echo $0
+
+# Windowing system
+echo $XDG_SESSION_TYPE
+
+# Desktop environment
+echo $XDG_CURRENT_DESKTOP
+
+# Window manager
+wmctrl -m</div>
+    </div>
+  </div>
+
+  <!-- PART 3 -->
+  <div class="col p3">
+    <div class="part-header p3">
+      <span class="part-badge">Part 3</span>
+      <span class="part-title">Windows Server 2019</span>
+      <span class="part-marks">15 marks</span>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><span class="q-num">Q1</span> Install AD DS + Domain</div>
+      <ul class="steps">
+        <li>Server Manager → <strong>Add Roles and Features</strong></li>
+        <li>Next → Next → Next → tick <strong>Active Directory Domain Services</strong></li>
+        <li>Add Features → Next → Next → <strong>Install</strong></li>
+        <li>Click <strong>Promote this server to a domain controller</strong></li>
+        <li>Select <strong>Add a new forest</strong></li>
+        <li>Root domain: <code>techverse.net</code></li>
+        <li>DSRM password: <code>Admin123!</code></li>
+        <li>Next through all → <strong>Install</strong></li>
+        <li>Server restarts automatically</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><span class="q-num">Q2</span> AD Users &amp; Computers</div>
+      <p style="font-size:11px;margin:2px 0 4px;">Server Manager → Tools → <strong>Active Directory Users and Computers</strong></p>
+      <p style="font-size:11px;font-weight:800;margin-bottom:3px;">Create OU:</p>
+      <ul class="steps">
+        <li>Right-click <code>techverse.net</code> → New → <strong>Organizational Unit</strong></li>
+        <li>Name: <code>ITDepartment</code> → OK</li>
+      </ul>
+      <p style="font-size:11px;font-weight:800;margin:6px 0 3px;">Create Groups:</p>
+      <ul class="steps">
+        <li>Right-click <code>ITDepartment</code> → New → <strong>Group</strong></li>
+        <li>Name: <code>Admingroup</code> → OK</li>
+        <li>Repeat → Name: <code>ITgroup</code> → OK</li>
+      </ul>
+      <p style="font-size:11px;font-weight:800;margin:6px 0 3px;">Create Users:</p>
+      <ul class="steps">
+        <li>Right-click <code>ITDepartment</code> → New → <strong>User</strong></li>
+        <li>Create <code>Abu</code>, <code>Nazmi</code>, <code>Izzat</code></li>
+      </ul>
+      <p style="font-size:11px;font-weight:800;margin:6px 0 3px;">Assign to Groups:</p>
+      <ul class="steps">
+        <li>Right-click <code>Nazmi</code> → Properties → Member Of → Add → <code>Admingroup</code></li>
+        <li>Right-click <code>Izzat</code> → Properties → Member Of → Add → <code>ITgroup</code></li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><span class="q-num">Q3</span> Shared Folder</div>
+      <ul class="steps">
+        <li>Go to <code>C:\</code> → Right-click → New Folder</li>
+        <li>Name: <code>DepartmentShare</code></li>
+        <li>Right-click → Properties → <strong>Sharing</strong> tab</li>
+        <li>Click <strong>Advanced Sharing</strong> → tick <strong>Share this folder</strong></li>
+        <li>Click <strong>Permissions</strong> → Remove <code>Everyone</code></li>
+      </ul>
+      <p style="font-size:11px;font-weight:800;margin:6px 0 3px;">Add Admingroup:</p>
+      <ul class="steps">
+        <li>Add → type <code>Admingroup</code> → Check Names → OK</li>
+        <li>Tick <strong>Change</strong> + <strong>Read</strong> → OK</li>
+      </ul>
+      <p style="font-size:11px;font-weight:800;margin:6px 0 3px;">Add ITgroup:</p>
+      <ul class="steps">
+        <li>Add → type <code>ITgroup</code> → Check Names → OK</li>
+        <li>Tick <strong>Full Control</strong> → OK</li>
+      </ul>
+      <ul class="steps"><li>Apply → OK</li></ul>
+      <div class="codeblock orange"># Verify in CMD
+net share</div>
+    </div>
+  </div>
+
+</div><!-- end container -->
+
+<!-- SCREENSHOTS SECTION -->
+<div class="ss-section">
+  <div class="ss-section-title">📸 Required Screenshots Checklist</div>
+  <div class="ss-grid">
+    <table class="ss-table">
+      <thead><tr><th colspan="2">Part 1 — Setup &amp; Network</th></tr></thead>
+      <tbody>
+        <tr><td><span class="tag p1">P1 Q1</span></td><td>Both VMs running in VirtualBox (green arrow)</td></tr>
+        <tr><td><span class="tag p1">P1 Q1</span></td><td>Each VM settings: RAM, CPU, Storage</td></tr>
+        <tr><td><span class="tag p1">P1 Q2</span></td><td><code>ip a</code> output on Ubuntu</td></tr>
+        <tr><td><span class="tag p1">P1 Q2</span></td><td><code>ipconfig</code> output on Windows</td></tr>
+        <tr><td><span class="tag p1">P1 Q2</span></td><td>Ping Ubuntu→Windows (showing replies)</td></tr>
+        <tr><td><span class="tag p1">P1 Q2</span></td><td>Ping Windows→Ubuntu (showing replies)</td></tr>
+        <tr><td><span class="tag p1">P1 Q3</span></td><td>SSH terminal connected to Ubuntu</td></tr>
+        <tr><td><span class="tag p1">P1 Q3</span></td><td>Remmina RDP window connected to Windows</td></tr>
+      </tbody>
+    </table>
+    <table class="ss-table">
+      <thead><tr><th colspan="2">Part 2 — Linux Admin</th></tr></thead>
+      <tbody>
+        <tr><td><span class="tag p2">P2 Q1</span></td><td><code>ls /home/department/</code> showing hr &amp; it</td></tr>
+        <tr><td><span class="tag p2">P2 Q1</span></td><td><code>cat /etc/passwd | grep -E "ali|siti|amir"</code></td></tr>
+        <tr><td><span class="tag p2">P2 Q1</span></td><td><code>cat /etc/group | grep -E "hr|it"</code></td></tr>
+        <tr><td><span class="tag p2">P2 Q2</span></td><td><code>ls -ld /home/department/hr</code> showing 770 + ali</td></tr>
+        <tr><td><span class="tag p2">P2 Q2</span></td><td><code>ls -ld /home/department/it</code> showing 770 + siti</td></tr>
+        <tr><td><span class="tag p2">P2 Q3</span></td><td><code>cat yourname.txt</code> showing name &amp; matric</td></tr>
+        <tr><td><span class="tag p2">P2 Q4</span></td><td><code>echo $SHELL</code> output</td></tr>
+        <tr><td><span class="tag p2">P2 Q4</span></td><td><code>echo $XDG_SESSION_TYPE</code> output</td></tr>
+      </tbody>
+    </table>
+    <table class="ss-table">
+      <thead><tr><th colspan="2">Part 3 — Windows Server</th></tr></thead>
+      <tbody>
+        <tr><td><span class="tag p3">P3 Q1</span></td><td>Server Manager showing AD DS installed</td></tr>
+        <tr><td><span class="tag p3">P3 Q1</span></td><td>Domain <code>techverse.net</code> promoted successfully</td></tr>
+        <tr><td><span class="tag p3">P3 Q2</span></td><td>ITDepartment OU created</td></tr>
+        <tr><td><span class="tag p3">P3 Q2</span></td><td>Admingroup + ITgroup inside OU</td></tr>
+        <tr><td><span class="tag p3">P3 Q2</span></td><td>Abu, Nazmi, Izzat user accounts</td></tr>
+        <tr><td><span class="tag p3">P3 Q2</span></td><td>Nazmi Member Of → Admingroup</td></tr>
+        <tr><td><span class="tag p3">P3 Q2</span></td><td>Izzat Member Of → ITgroup</td></tr>
+        <tr><td><span class="tag p3">P3 Q3</span></td><td>DepartmentShare in C:\</td></tr>
+        <tr><td><span class="tag p3">P3 Q3</span></td><td>Permissions: Admingroup Read+Write</td></tr>
+        <tr><td><span class="tag p3">P3 Q3</span></td><td>Permissions: ITgroup Full Control</td></tr>
+        <tr><td><span class="tag p3">P3 Q3</span></td><td><code>net share</code> output in CMD</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-left">DFK40063 · Politeknik Balik Pulau · Sesi I 2025/2026 · 27 November 2025</div>
+  <div class="footer-right">Total: 50 Marks</div>
+</div>
+
+</body>
+</html>
